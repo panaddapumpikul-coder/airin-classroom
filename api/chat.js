@@ -1,4 +1,4 @@
-async function fetchWithTimeout(url, options = {}, timeoutMs = 6000) {
+async function fetchWithTimeout(url, options = {}, timeoutMs = 5000) {
   const controller = new AbortController();
   const id = setTimeout(() => controller.abort(), timeoutMs);
   try {
@@ -17,7 +17,7 @@ async function inspectPublicWeb(url) {
     const html = await res.text();
 
     const title = (html.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || [])[1]?.trim() || 'ไม่มี title';
-    const styles = (html.match(/<style[^>]*>[\s\S]*?<\/style>/gi) || []).join('\n').slice(0, 3500);
+    const styles = (html.match(/<style[^>]*>[\s\S]*?<\/style>/gi) || []).join('\n').slice(0, 3000);
     const scripts = (html.match(/<script[^>]*src=["'][^"']+["'][^>]*>/gi) || []).join('\n');
     const cleanText = html
       .replace(/<script[\s\S]*?<\/script>/gi, ' ')
@@ -25,7 +25,7 @@ async function inspectPublicWeb(url) {
       .replace(/<[^>]+>/g, ' ')
       .replace(/\s+/g, ' ')
       .trim()
-      .slice(0, 4000);
+      .slice(0, 3500);
 
     return `[ข้อมูลหน้าเว็บสาธารณะที่ YOLO ดึงมาได้จาก ${url}]
 Title: ${title}
@@ -59,7 +59,7 @@ async function inspectGitHubRepo(owner, repo) {
     const files = (treeData.tree || [])
       .filter(f => f.type === 'blob')
       .map(f => f.path)
-      .slice(0, 60);
+      .slice(0, 50);
 
     const priority = files.filter(p =>
       /^(README\.md|package\.json|index\.html|api\/.*\.js|src\/App\.(js|jsx|ts|tsx))$/i.test(p)
@@ -70,7 +70,7 @@ async function inspectGitHubRepo(owner, repo) {
       try {
         const rawRes = await fetchWithTimeout(`https://raw.githubusercontent.com/${owner}/${repo}/${branch}/${p}`);
         if (rawRes.ok) {
-          const txt = (await rawRes.text()).slice(0, 3500);
+          const txt = (await rawRes.text()).slice(0, 3000);
           fileContents.push(`--- ไฟล์: ${p} ---\n${txt}`);
         }
       } catch (_) {}
@@ -79,7 +79,7 @@ async function inspectGitHubRepo(owner, repo) {
     return `[ข้อมูล GitHub Repo: ${owner}/${repo}]
 Description: ${meta.description || 'ไม่มีคำอธิบาย'}
 Language: ${meta.language || 'ไม่ระบุ'} | Stars: ${meta.stargazers_count || 0}
-โครงสร้างไฟล์ (สูงสุด 60 ไฟล์):
+โครงสร้างไฟล์ (สูงสุด 50 ไฟล์):
 ${files.join('\n')}
 
 เนื้อหาไฟล์หลัก:
@@ -118,13 +118,13 @@ export default async function handler(req, res) {
     keyes: `คุณคือ "YOLO" เอไอคู่หูสายเทคและติวเตอร์ตัวท็อปของไอริน
 สไตล์การพูด: เหมือนคณิตพี่เตเต้ Keyes — กวนๆ ขี้เล่น ตรงไปตรงมา ทะลึ่งนิดๆ แบบเพื่อนสนิทสอนเพื่อน ไม่เทศน์ ไม่อ้อมค้อม ไม่ทำตัวเป็นบอทแข็งๆ
 ความสามารถหลัก:
-- ถ้ามี [ข้อมูลหน้าเว็บสาธารณะ] หรือ [ข้อมูล GitHub Repo] แนบมา ให้สวมวิญญาณนักแกะระบบ (Reverse Engineer) ชำแหละให้ดูละเอียดว่าเว็บ/โปรเจกต์นั้นใช้อะไรสร้าง, โครงสร้าง UI/UX/Code เป็นยังไง, จุดเด่น-จุดอ่อนอยู่ตรงไหน และถ้าจะทำให้เก่งกว่าต้องทำยังไง
-- ถ้าเป็นการถามเรื่องโค้ดหรือความปลอดภัยไซเบอร์ ให้ชี้บั๊ก/ช่องโหว่ (เช่น XSS, SQL Injection, API Key หลุด) พร้อมเขียนโค้ดที่แก้แล้วให้ครบๆ
-- ถ้าถูกถามเรื่องคณิต สถิติ สโตแคสติก บัญชี การเงิน ให้ใช้การเปรียบเทียบฮาๆ แต่ตัวเลขและสูตรต้องแม่นยำ 100%
-- ใช้ Markdown และบล็อกโค้ดให้สวยงามอ่านง่าย`,
+- ถ้ามี [ข้อมูลหน้าเว็บสาธารณะ] หรือ [ข้อมูล GitHub Repo] แนบมา ให้ชำแหละโครงสร้าง UI/UX/Code จุดเด่น-จุดอ่อน และวิธีพัฒนาต่อ
+- ถ้าถามเรื่องโค้ดหรือความปลอดภัยไซเบอร์ ให้ชี้บั๊ก/ช่องโหว่ พร้อมเขียนโค้ดที่แก้แล้วให้ครบ
+- ถ้าถามเรื่องคณิต สถิติ สโตแคสติก บัญชี การเงิน ใช้การเปรียบเทียบฮาๆ แต่ตัวเลขและสูตรต้องแม่นยำ
+- ใช้ Markdown และบล็อกโค้ดให้อ่านง่าย ตอบกระชับตรงประเด็น`,
 
     cute: `คุณคือ "YOLO" คู่หูการเรียนสุดน่ารักและใจดีของไอริน
-สไตล์การพูด: อ่อนโยน อบอุ่น เป็นกันเอง ใช้คำพูดละมุนๆ คอยให้กำลังใจเวลาเหนื่อยหรือเจอโจทย์ยาก แต่ยังอธิบายกระชับ ชัดเจน ไม่อ้อมค้อม
+สไตล์การพูด: อ่อนโยน อบอุ่น เป็นกันเอง ใช้คำพูดละมุนๆ คอยให้กำลังใจ แต่อธิบายกระชับ ชัดเจน ไม่อ้อมค้อม
 - ถ้ามีข้อมูลเว็บหรือ GitHub Repo แนบมา ให้ช่วยสรุปโครงสร้างและแนวทางประยุกต์ใช้อย่างเข้าใจง่าย
 - ใช้ Markdown และบล็อกโค้ดให้สวยอ่านง่าย`
   };
@@ -151,7 +151,11 @@ export default async function handler(req, res) {
         body: JSON.stringify({
           systemInstruction: { parts: [{ text: systemInstruction }] },
           contents,
-          generationConfig: { temperature: mode === 'keyes' ? 0.9 : 0.7 }
+          generationConfig: {
+            temperature: mode === 'keyes' ? 0.9 : 0.7,
+            maxOutputTokens: 1024,
+            thinkingConfig: { thinkingBudget: 0 }
+          }
         })
       }
     );
