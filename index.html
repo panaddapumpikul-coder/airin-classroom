@@ -11,127 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+Thai:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
-/* YOLO AI — Gemini Layout + Neon Pink */
-.yolo-shell {
-  display: grid; grid-template-columns: 260px 1fr; height: 680px; max-height: 78vh;
-  border-radius: 26px; overflow: hidden;
-  border: 1px solid rgba(255, 46, 151, 0.3);
-  background: var(--bg-elevated);
-  box-shadow: 0 20px 60px -20px rgba(255, 46, 151, 0.25);
-}
-[data-theme="dark"] .yolo-shell {
-  background: radial-gradient(circle at 70% 10%, rgba(255, 46, 151, 0.14), transparent 45%), #0c0714;
-  border-color: rgba(255, 46, 151, 0.42);
-}
-.yolo-sidebar {
-  border-right: 1px solid var(--border); padding: 14px;
-  display: flex; flex-direction: column; gap: 10px;
-  background: rgba(255, 255, 255, 0.03); overflow-y: auto;
-}
-.yolo-new-btn {
-  width: 100%; padding: 10px 12px; border-radius: 13px; border: 1px solid rgba(255, 46, 151, 0.45);
-  background: linear-gradient(135deg, rgba(255, 46, 151, 0.16), rgba(201, 104, 216, 0.16));
-  color: var(--text); font-family: inherit; font-weight: 700; font-size: 13px;
-  cursor: pointer; display: flex; align-items: center; gap: 7px; justify-content: center;
-  transition: all 0.25s ease;
-}
-.yolo-new-btn:hover { background: linear-gradient(135deg, #ff2e97, #c968d8); color: #fff; }
-.yolo-history-item {
-  padding: 9px 11px; border-radius: 11px; font-size: 12.5px; color: var(--text-muted);
-  cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-  display: flex; align-items: center; justify-content: space-between; gap: 6px;
-  transition: all 0.2s ease;
-}
-.yolo-history-item:hover, .yolo-history-item.active {
-  background: rgba(255, 46, 151, 0.12); color: var(--text); font-weight: 600;
-}
-.yolo-main { display: grid; grid-template-rows: auto 1fr auto; min-width: 0; height: 100%; }
-.yolo-topbar {
-  padding: 14px 18px; border-bottom: 1px solid var(--border);
-  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
-}
-.mode-switch {
-  display: inline-flex; padding: 4px; border-radius: 999px;
-  background: var(--bg-subtle); border: 1px solid var(--border); gap: 3px;
-}
-.mode-btn {
-  border: none; background: transparent; color: var(--text-muted);
-  font-family: inherit; font-size: 12px; font-weight: 700;
-  padding: 6px 14px; border-radius: 999px; cursor: pointer;
-  transition: all 0.25s ease;
-}
-.mode-btn.active[data-mode="keyes"] {
-  background: linear-gradient(135deg, #ff2e97, #b5179e); color: #fff;
-  box-shadow: 0 0 16px rgba(255, 46, 151, 0.55);
-}
-.mode-btn.active[data-mode="cute"] {
-  background: linear-gradient(135deg, #ff99c8, #e56b9c); color: #fff;
-  box-shadow: 0 0 14px rgba(255, 153, 200, 0.5);
-}
-.yolo-feed { padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; }
-.yolo-empty {
-  margin: auto; text-align: center; max-width: 480px; padding: 20px;
-  display: flex; flex-direction: column; align-items: center; gap: 14px;
-}
-.yolo-empty h2 {
-  font-size: 26px; font-weight: 800; letter-spacing: -0.02em;
-  background: linear-gradient(135deg, #ff2e97, #ff8ac6); -webkit-background-clip: text; color: transparent;
-}
-.yolo-chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
-.yolo-chip {
-  padding: 8px 13px; border-radius: 999px; border: 1px solid var(--border);
-  background: var(--bg-elevated-strong); color: var(--text); font-size: 12px; font-weight: 600;
-  cursor: pointer; transition: all 0.2s ease;
-}
-.yolo-chip:hover { border-color: #ff2e97; color: #ff2e97; transform: translateY(-1px); }
-.yolo-msg-wrap { display: flex; flex-direction: column; gap: 5px; max-width: 84%; }
-.yolo-msg-wrap.user { align-self: flex-end; align-items: flex-end; }
-.yolo-msg-wrap.assistant { align-self: flex-start; align-items: flex-start; }
-.yolo-bubble {
-  padding: 13px 17px; border-radius: 18px; font-size: 14px; line-height: 1.65;
-  word-break: break-word;
-}
-.yolo-msg-wrap.user .yolo-bubble {
-  background: linear-gradient(135deg, #ff2e97, #c968d8); color: #fff;
-  border-bottom-right-radius: 5px; box-shadow: 0 8px 22px -8px rgba(255, 46, 151, 0.5);
-}
-.yolo-msg-wrap.assistant .yolo-bubble {
-  background: var(--bg-elevated-strong); border: 1px solid var(--border);
-  border-bottom-left-radius: 5px;
-}
-.yolo-bubble pre {
-  margin: 10px 0 4px; padding: 12px; border-radius: 12px;
-  background: #141022; color: #f6e7f2; overflow-x: auto; font-size: 12.5px;
-}
-.yolo-actions { display: flex; gap: 8px; padding: 0 4px; }
-.yolo-act-btn {
-  border: none; background: transparent; color: var(--text-soft); font-size: 11.5px;
-  font-family: inherit; cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
-}
-.yolo-act-btn:hover { color: #ff2e97; }
-.yolo-composer {
-  padding: 14px 18px; border-top: 1px solid var(--border);
-  display: flex; align-items: flex-end; gap: 10px;
-}
-.yolo-textarea {
-  flex: 1; resize: none; max-height: 130px; min-height: 44px;
-  border: 1px solid var(--border); background: var(--bg-elevated-strong); color: var(--text);
-  border-radius: 16px; padding: 11px 15px; font-family: inherit; font-size: 14px; outline: none;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-.yolo-textarea:focus { border-color: #ff2e97; box-shadow: 0 0 0 3px rgba(255, 46, 151, 0.2); }
-.yolo-send-btn {
-  width: 44px; height: 44px; border-radius: 14px; border: none;
-  background: linear-gradient(135deg, #ff2e97, #c968d8); color: #fff;
-  cursor: pointer; display: grid; place-items: center; flex-shrink: 0;
-  box-shadow: 0 8px 18px -6px rgba(255, 46, 151, 0.55);
-}
-.yolo-hint { font-size: 10.5px; color: var(--text-soft); text-align: center; padding-bottom: 8px; }
-@media (max-width: 780px) {
-  .yolo-shell { grid-template-columns: 1fr; height: 74vh; }
-  .yolo-sidebar { display: none; }
-}
-  <style>
+<style>
   :root {
     --font-sans: 'Plus Jakarta Sans', 'Noto Sans Thai', -apple-system, BlinkMacSystemFont, sans-serif;
     --font-mono: 'JetBrains Mono', monospace;
@@ -445,26 +325,136 @@
   .meter-bar { height: 6px; border-radius: 999px; background: var(--bg-subtle); overflow: hidden; margin-top: 10px; }
   .meter-fill { height: 100%; width: 0%; border-radius: 999px; background: var(--mint); transition: width 0.6s var(--ease-spring), background 0.3s ease; }
 
-  /* AI Chat */
-  .ai-shell { display: grid; grid-template-rows: auto 1fr auto; height: 600px; max-height: 74vh; }
-  .ai-head { padding: 18px 22px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-  .toggle-pill {
-    display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px;
-    background: var(--bg-subtle); border: 1px solid var(--border); font-size: 12px; font-weight: 700; cursor: pointer;
-  }
-  .toggle-pill input { accent-color: var(--accent); width: 15px; height: 15px; cursor: pointer; }
-  .chat-feed { padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
-  .msg { max-width: 82%; padding: 13px 17px; border-radius: 18px; font-size: 13.8px; line-height: 1.65; animation: rise 0.35s var(--ease-spring); }
-  .msg.user { align-self: flex-end; background: var(--accent-grad); color: #fff; border-bottom-right-radius: 5px; box-shadow: 0 8px 20px -8px var(--accent-glow); }
-  .msg.bot { align-self: flex-start; background: var(--bg-elevated-strong); border: 1px solid var(--border); border-bottom-left-radius: 5px; }
-  .msg-meta { font-size: 10.5px; font-weight: 700; opacity: 0.72; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.04em; display: flex; align-items: center; gap: 5px; }
-  .chat-input-bar { padding: 14px 18px; border-top: 1px solid var(--border); display: flex; gap: 10px; }
+  /* Input field (shared by modals & selects) */
   .input-field {
     flex: 1; border: 1px solid var(--border); background: var(--bg-elevated-strong); color: var(--text);
     border-radius: 14px; padding: 11px 15px; font-family: inherit; font-size: 13.8px; outline: none;
     transition: border-color 0.25s ease, box-shadow 0.25s ease;
   }
   .input-field:focus { border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-glow); }
+
+  /* YOLO AI — Gemini Layout + Neon Pink */
+  .yolo-shell {
+    display: grid; grid-template-columns: 260px 1fr; height: 680px; max-height: 78vh;
+    border-radius: 26px; overflow: hidden;
+    border: 1px solid rgba(255, 46, 151, 0.3);
+    background: var(--bg-elevated);
+    box-shadow: 0 20px 60px -20px rgba(255, 46, 151, 0.25);
+    backdrop-filter: blur(22px) saturate(160%);
+    -webkit-backdrop-filter: blur(22px) saturate(160%);
+  }
+  [data-theme="dark"] .yolo-shell {
+    background: radial-gradient(circle at 70% 10%, rgba(255, 46, 151, 0.14), transparent 45%), #0c0714;
+    border-color: rgba(255, 46, 151, 0.42);
+  }
+  .yolo-sidebar {
+    border-right: 1px solid var(--border); padding: 14px;
+    display: flex; flex-direction: column; gap: 10px;
+    background: rgba(255, 255, 255, 0.03); overflow-y: auto;
+  }
+  .yolo-new-btn {
+    width: 100%; padding: 10px 12px; border-radius: 13px; border: 1px solid rgba(255, 46, 151, 0.45);
+    background: linear-gradient(135deg, rgba(255, 46, 151, 0.16), rgba(201, 104, 216, 0.16));
+    color: var(--text); font-family: inherit; font-weight: 700; font-size: 13px;
+    cursor: pointer; display: flex; align-items: center; gap: 7px; justify-content: center;
+    transition: all 0.25s ease;
+  }
+  .yolo-new-btn:hover { background: linear-gradient(135deg, #ff2e97, #c968d8); color: #fff; }
+  .yolo-history-item {
+    padding: 9px 11px; border-radius: 11px; font-size: 12.5px; color: var(--text-muted);
+    cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    transition: all 0.2s ease;
+  }
+  .yolo-history-item:hover, .yolo-history-item.active {
+    background: rgba(255, 46, 151, 0.12); color: var(--text); font-weight: 600;
+  }
+  .yolo-main { display: grid; grid-template-rows: auto 1fr auto; min-width: 0; height: 100%; }
+  .yolo-topbar {
+    padding: 14px 18px; border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  }
+  .mode-switch {
+    display: inline-flex; padding: 4px; border-radius: 999px;
+    background: var(--bg-subtle); border: 1px solid var(--border); gap: 3px;
+  }
+  .mode-btn {
+    border: none; background: transparent; color: var(--text-muted);
+    font-family: inherit; font-size: 12px; font-weight: 700;
+    padding: 6px 14px; border-radius: 999px; cursor: pointer;
+    transition: all 0.25s ease;
+  }
+  .mode-btn.active[data-mode="keyes"] {
+    background: linear-gradient(135deg, #ff2e97, #b5179e); color: #fff;
+    box-shadow: 0 0 16px rgba(255, 46, 151, 0.55);
+  }
+  .mode-btn.active[data-mode="cute"] {
+    background: linear-gradient(135deg, #ff99c8, #e56b9c); color: #fff;
+    box-shadow: 0 0 14px rgba(255, 153, 200, 0.5);
+  }
+  .yolo-feed { padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; }
+  .yolo-empty {
+    margin: auto; text-align: center; max-width: 480px; padding: 20px;
+    display: flex; flex-direction: column; align-items: center; gap: 14px;
+  }
+  .yolo-empty h2 {
+    font-size: 26px; font-weight: 800; letter-spacing: -0.02em;
+    background: linear-gradient(135deg, #ff2e97, #ff8ac6); -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .yolo-chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+  .yolo-chip {
+    padding: 8px 13px; border-radius: 999px; border: 1px solid var(--border);
+    background: var(--bg-elevated-strong); color: var(--text); font-size: 12px; font-weight: 600;
+    cursor: pointer; transition: all 0.2s ease;
+  }
+  .yolo-chip:hover { border-color: #ff2e97; color: #ff2e97; transform: translateY(-1px); }
+  .yolo-msg-wrap { display: flex; flex-direction: column; gap: 5px; max-width: 84%; }
+  .yolo-msg-wrap.user { align-self: flex-end; align-items: flex-end; }
+  .yolo-msg-wrap.assistant { align-self: flex-start; align-items: flex-start; }
+  .yolo-bubble {
+    padding: 13px 17px; border-radius: 18px; font-size: 14px; line-height: 1.65;
+    word-break: break-word;
+  }
+  .yolo-msg-wrap.user .yolo-bubble {
+    background: linear-gradient(135deg, #ff2e97, #c968d8); color: #fff;
+    border-bottom-right-radius: 5px; box-shadow: 0 8px 22px -8px rgba(255, 46, 151, 0.5);
+  }
+  .yolo-msg-wrap.assistant .yolo-bubble {
+    background: var(--bg-elevated-strong); border: 1px solid var(--border);
+    border-bottom-left-radius: 5px;
+  }
+  .yolo-bubble pre {
+    margin: 10px 0 4px; padding: 12px; border-radius: 12px;
+    background: #141022; color: #f6e7f2; overflow-x: auto; font-size: 12.5px;
+  }
+  .yolo-actions { display: flex; gap: 8px; padding: 0 4px; }
+  .yolo-act-btn {
+    border: none; background: transparent; color: var(--text-soft); font-size: 11.5px;
+    font-family: inherit; cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
+  }
+  .yolo-act-btn:hover { color: #ff2e97; }
+  .yolo-composer {
+    padding: 14px 18px; border-top: 1px solid var(--border);
+    display: flex; align-items: flex-end; gap: 10px;
+  }
+  .yolo-textarea {
+    flex: 1; resize: none; max-height: 130px; min-height: 44px;
+    border: 1px solid var(--border); background: var(--bg-elevated-strong); color: var(--text);
+    border-radius: 16px; padding: 11px 15px; font-family: inherit; font-size: 14px; outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .yolo-textarea:focus { border-color: #ff2e97; box-shadow: 0 0 0 3px rgba(255, 46, 151, 0.2); }
+  .yolo-send-btn {
+    width: 44px; height: 44px; border-radius: 14px; border: none;
+    background: linear-gradient(135deg, #ff2e97, #c968d8); color: #fff;
+    cursor: pointer; display: grid; place-items: center; flex-shrink: 0;
+    box-shadow: 0 8px 18px -6px rgba(255, 46, 151, 0.55);
+  }
+  .yolo-hint { font-size: 10.5px; color: var(--text-soft); text-align: center; padding-bottom: 8px; }
+  @media (max-width: 780px) {
+    .yolo-shell { grid-template-columns: 1fr; height: 74vh; }
+    .yolo-sidebar { display: none; }
+  }
 
   /* Skin Shop */
   .skin-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 14px; }
@@ -728,33 +718,45 @@
     </div>
   </section>
 
-  <!-- AI STUDIO -->
+  <!-- YOLO AI -->
   <section id="view-ai" class="view">
-    <div class="card ai-shell">
-      <div class="ai-head">
-        <div>
-          <div style="font-weight:800; font-size:16px; display:flex; align-items:center; gap:7px;">
-            <iconify-icon icon="simple-icons:googlegemini" width="16" style="color:var(--accent);"></iconify-icon>
-            <span>Irin AI Tutor &amp; Multi-AI Judge</span>
+    <div class="yolo-shell">
+      <aside class="yolo-sidebar">
+        <button class="yolo-new-btn" type="button" id="yoloNewChatBtn">
+          <iconify-icon icon="solar:pen-new-square-bold-duotone" width="16"></iconify-icon>
+          <span>แชทใหม่</span>
+        </button>
+        <div style="font-size:11px; font-weight:700; color:var(--text-soft); padding:4px 6px;">ประวัติแชท</div>
+        <div id="yoloHistoryList" style="display:flex; flex-direction:column; gap:4px;"></div>
+      </aside>
+
+      <div class="yolo-main">
+        <div class="yolo-topbar">
+          <div style="display:flex; align-items:center; gap:9px;">
+            <div style="width:32px; height:32px; border-radius:10px; background:linear-gradient(135deg,#ff2e97,#c968d8); display:grid; place-items:center; color:#fff; font-weight:800; font-size:13px;">Y</div>
+            <div>
+              <div style="font-weight:800; font-size:15px;">YOLO AI</div>
+              <div id="yoloModeDesc" style="font-size:11px; color:var(--text-muted);">โหมด Keyes · กวนๆ ฮาๆ สไตล์เพื่อนติว</div>
+            </div>
           </div>
-          <div style="font-size:12px; color:var(--text-muted);" id="aiStatusLabel">สมองหลัก: Gemini (โหมด Demo พร้อมใช้งาน · ใส่ API Key ได้ที่ตั้งค่า)</div>
+          <div class="mode-switch">
+            <button class="mode-btn active" type="button" data-mode="keyes">Keyes</button>
+            <button class="mode-btn" type="button" data-mode="cute">Cute</button>
+          </div>
         </div>
-        <label class="toggle-pill">
-          <input type="checkbox" id="multiAiToggle" />
-          <iconify-icon icon="simple-icons:openai" width="14"></iconify-icon>
-          <span>Multi-AI Judge (Gemini + OpenAI)</span>
-        </label>
-      </div>
-      <div class="chat-feed" id="chatFeed">
-        <div class="msg bot">
-          <div class="msg-meta"><iconify-icon icon="solar:stars-line-bold-duotone" width="13"></iconify-icon> Irin AI · Ready</div>
-          สวัสดีครับไอริน! ถามได้ทุกเรื่องเลย ทั้งสรุปบทเรียน TCAS70, ตรวจปิดงบ, โค้ด Python/SQL/C++, เศรษฐมิติ, แก้เคส Hackathon หรือฝึกภาษา — ถ้าเป็นโจทย์หินๆ ลองเปิดสวิตช์ <b>Multi-AI Judge</b> ด้านบนเพื่อให้หลายโมเดลช่วยวิเคราะห์เทียบกันได้นะครับ
+
+        <div class="yolo-feed" id="yoloFeed"></div>
+
+        <div>
+          <div class="yolo-composer">
+            <textarea class="yolo-textarea" id="yoloInput" rows="1" placeholder="ถาม YOLO หรือวางลิงก์เว็บ / GitHub มาได้เลย..."></textarea>
+            <button class="yolo-send-btn" type="button" id="yoloSendBtn" title="ส่งข้อความ">
+              <iconify-icon icon="solar:arrow-up-bold" width="20"></iconify-icon>
+            </button>
+          </div>
+          <div class="yolo-hint">Enter เพื่อส่ง · Shift + Enter ขึ้นบรรทัดใหม่</div>
         </div>
       </div>
-      <form class="chat-input-bar" id="chatForm">
-        <input class="input-field" id="chatInput" placeholder="พิมพ์คำถาม หรือวางโจทย์ที่อยากให้ช่วยคิด..." autocomplete="off" />
-        <button class="btn-primary" type="submit"><span>ส่ง</span><iconify-icon icon="solar:plain-2-bold-duotone" width="15"></iconify-icon></button>
-      </form>
     </div>
   </section>
 
@@ -799,11 +801,11 @@
       <span>ตั้งค่าระบบ AI &amp; Cloud Sync</span>
     </div>
     <div style="font-size:12px; color:var(--text-muted); line-height:1.5;">
-      Key จะถูกเก็บไว้ในเครื่องของคุณเท่านั้น (localStorage) เมื่อนำไป Deploy บน Vercel แนะนำให้ย้ายไปไว้ใน Environment Variables เพื่อความปลอดภัยสูงสุด
+      สำหรับ YOLO AI หลังบ้านใช้ <code>GEMINI_API_KEY</code> บน Vercel Environment Variables อยู่แล้ว ส่วนช่องนี้ไว้เก็บข้อมูลเพิ่มเติมในเครื่อง (localStorage)
     </div>
-    <label style="font-size:12px; font-weight:700; display:flex; align-items:center; gap:6px;"><iconify-icon icon="simple-icons:googlegemini" width="13"></iconify-icon> Gemini API Key (สมองหลัก)</label>
+    <label style="font-size:12px; font-weight:700; display:flex; align-items:center; gap:6px;"><iconify-icon icon="simple-icons:googlegemini" width="13"></iconify-icon> Gemini API Key (สำรอง)</label>
     <input class="input-field" id="geminiKeyInput" type="password" placeholder="AIza..." />
-    <label style="font-size:12px; font-weight:700; display:flex; align-items:center; gap:6px;"><iconify-icon icon="simple-icons:openai" width="13"></iconify-icon> OpenAI API Key (สำหรับ Multi-AI Judge)</label>
+    <label style="font-size:12px; font-weight:700; display:flex; align-items:center; gap:6px;"><iconify-icon icon="simple-icons:openai" width="13"></iconify-icon> OpenAI API Key (สำรอง)</label>
     <input class="input-field" id="openaiKeyInput" type="password" placeholder="sk-..." />
     <label style="font-size:12px; font-weight:700; display:flex; align-items:center; gap:6px;"><iconify-icon icon="simple-icons:supabase" width="13"></iconify-icon> Supabase URL (เตรียมซิงก์ข้ามเครื่อง — เว้นว่างได้)</label>
     <input class="input-field" id="supabaseUrlInput" placeholder="https://xxxx.supabase.co" />
@@ -1234,6 +1236,7 @@ function switchView(name) {
   if (name === 'quiz') renderQuiz();
   if (name === 'langlab') renderLangLab();
   if (name === 'skins') renderSkins();
+  if (name === 'ai') renderYolo();
 }
 document.querySelectorAll('.nav-btn').forEach(btn => btn.addEventListener('click', () => switchView(btn.dataset.view)));
 
@@ -1312,7 +1315,7 @@ function renderLessonView() {
     ${sub.code ? `<pre class="code-sample"><code>${sub.code.replace(/</g,'&lt;')}</code></pre>` : ''}
     <div style="display:flex; gap:10px; margin-top:20px; flex-wrap:wrap;">
       <button class="btn-primary" type="button" onclick="markLessonDone()"><iconify-icon icon="solar:check-circle-bold-duotone" width="16"></iconify-icon><span>เรียนจบแล้ว (+20 XP)</span></button>
-      <button class="btn-ghost" type="button" onclick="askAIAbout('${sub.title}')"><iconify-icon icon="solar:magic-stick-3-bold-duotone" width="16"></iconify-icon><span>ให้ AI อธิบายเพิ่ม/ออกโจทย์</span></button>
+      <button class="btn-ghost" type="button" onclick="askAIAbout('${sub.title}')"><iconify-icon icon="solar:magic-stick-3-bold-duotone" width="16"></iconify-icon><span>ให้ YOLO อธิบายเพิ่ม/ออกโจทย์</span></button>
     </div>`;
 }
 function markLessonDone() {
@@ -1329,8 +1332,11 @@ function markLessonDone() {
 }
 function askAIAbout(topic) {
   switchView('ai');
-  $('#chatInput').value = `ช่วยสรุป "${topic}" แบบกระชับเข้าใจง่าย พร้อมตัวอย่างโจทย์ 1 ข้อให้หน่อย`;
-  $('#chatInput').focus();
+  const inp = $('#yoloInput');
+  if (inp) {
+    inp.value = `ช่วยสรุป "${topic}" แบบกระชับเข้าใจง่าย พร้อมตัวอย่างโจทย์ 1 ข้อให้หน่อย`;
+    inp.focus();
+  }
 }
 
 // Quiz
@@ -1454,72 +1460,6 @@ function listenSpeech(i) {
   rec.start();
 }
 
-// Multi-AI Tutor
-function addMsg(role, meta, html) {
-  const d = document.createElement('div');
-  d.className = `msg ${role}`;
-  d.innerHTML = `<div class="msg-meta">${meta}</div><div>${html}</div>`;
-  $('#chatFeed').appendChild(d);
-  $('#chatFeed').scrollTop = $('#chatFeed').scrollHeight;
-}
-async function callGemini(prompt) {
-  if (!state.geminiKey) return null;
-  const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(state.geminiKey)}`, {
-    method: 'POST', headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      systemInstruction: { parts: [{ text: 'คุณคือ AI ติวเตอร์ส่วนตัวของไอริน ตอบกระชับ เข้าใจง่าย มีตัวอย่างชัด เหมาะกับคนเวลาน้อย' }] },
-      contents: [{ parts: [{ text: prompt }] }]
-    })
-  });
-  const d = await r.json();
-  return d && d.candidates && d.candidates[0] && d.candidates[0].content && d.candidates[0].content.parts[0]
-    ? d.candidates[0].content.parts[0].text : null;
-}
-async function callOpenAI(prompt) {
-  if (!state.openaiKey) return null;
-  const r = await fetch('https://api.openai.com/v1/chat/completions', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${state.openaiKey}` },
-    body: JSON.stringify({
-      model: 'gpt-4o-mini',
-      messages: [{ role: 'system', content: 'You are Irin’s concise tutor. Respond clearly in Thai.' }, { role: 'user', content: prompt }]
-    })
-  });
-  const d = await r.json();
-  return d && d.choices && d.choices[0] && d.choices[0].message ? d.choices[0].message.content : null;
-}
-$('#chatForm').addEventListener('submit', async e => {
-  e.preventDefault();
-  const q = $('#chatInput').value.trim();
-  if (!q) return;
-  $('#chatInput').value = '';
-  addMsg('user', 'Irin', q.replace(/</g, '&lt;'));
-  const multi = $('#multiAiToggle').checked;
-  if (!state.geminiKey && !state.openaiKey) {
-    setTimeout(() => {
-      addMsg('bot', multi ? 'Demo Multi-AI Judge' : 'Demo Mode',
-        multi
-          ? `โหมด <b>Multi-AI Judge</b> พร้อมทำงานแล้ว เมื่อใส่ Gemini API Key + OpenAI Key ที่หน้าตั้งค่า ระบบจะถามทั้ง 2 โมเดลแล้วให้ตัวกลางสรุปคำตอบที่ดีที่สุดให้ทันทีสำหรับคำถาม: "${q}"`
-          : `ได้รับคำถาม: <b>"${q}"</b> แล้วครับ — กดปุ่มตั้งค่ามุมขวาบนเพื่อวาง <b>Gemini API Key</b> แล้วให้ AI ตอบจริงสดๆ ได้เลย`);
-    }, 380);
-    return;
-  }
-  addMsg('bot', 'Thinking...', multi ? 'กำลังเรียก Gemini + OpenAI แล้วให้ตัวกลางวิเคราะห์คำตอบที่ดีที่สุด...' : 'กำลังให้ Gemini วิเคราะห์คำตอบ...');
-  const last = $('#chatFeed').lastChild;
-  try {
-    if (multi && state.geminiKey && state.openaiKey) {
-      const [g, o] = await Promise.all([callGemini(q), callOpenAI(q)]);
-      const judge = await callGemini(`เทียบ 2 คำตอบนี้สำหรับคำถาม "${q}" แล้วสรุปคำตอบที่ดีที่สุดสั้นๆ เป็นภาษาไทย:\n[Gemini]: ${g}\n[OpenAI]: ${o}`);
-      last.innerHTML = `<div class="msg-meta">Multi-AI Judge · Synthesized</div><div>${(judge || g || o).replace(/\n/g, '<br/>')}</div>`;
-    } else {
-      const ans = (await callGemini(q)) || (await callOpenAI(q)) || 'ไม่สามารถเชื่อมต่อ API ได้ กรุณาตรวจ API Key';
-      last.innerHTML = `<div class="msg-meta">Irin AI · Live</div><div>${ans.replace(/\n/g, '<br/>')}</div>`;
-    }
-  } catch (err) {
-    last.innerHTML = `<div class="msg-meta">Connection Error</div><div>เกิดข้อผิดพลาดในการเรียก API (ตรวจ Key หรือ CORS)</div>`;
-  }
-});
-
 // Modals
 function openModal(id) {
   if (id === 'settingsModal') {
@@ -1537,8 +1477,6 @@ $('#saveSettingsBtn').addEventListener('click', () => {
   state.supabaseUrl = $('#supabaseUrlInput').value.trim();
   saveState();
   closeModal('settingsModal');
-  $('#aiStatusLabel').textContent = (state.geminiKey || state.openaiKey)
-    ? 'เชื่อมต่อ API Key เรียบร้อย พร้อมถามจริง!' : 'สมองหลัก: Gemini (โหมด Demo พร้อมใช้งาน · ใส่ API Key ได้ที่ตั้งค่า)';
   toast('บันทึกการตั้งค่าแล้ว', 'solar:diskette-bold-duotone');
 });
 $('#resetDataBtn').addEventListener('click', () => { localStorage.removeItem(STORE_KEY); location.reload(); });
@@ -1696,13 +1634,184 @@ setInterval(() => {
   }
 }, 45);
 
+// YOLO AI Engine (History + Mode Toggle + /api/chat.js)
+const YOLO_STORE = 'irin_yolo_chats_v1';
+let yoloState = { mode: 'keyes', activeId: null, chats: [] };
+try {
+  const saved = JSON.parse(localStorage.getItem(YOLO_STORE) || 'null');
+  if (saved && Array.isArray(saved.chats)) yoloState = saved;
+} catch (e) {}
+
+function saveYolo() {
+  try { localStorage.setItem(YOLO_STORE, JSON.stringify(yoloState)); } catch (e) {}
+}
+function getActiveChat() {
+  let c = yoloState.chats.find(x => x.id === yoloState.activeId);
+  if (!c) {
+    c = { id: 'c_' + Date.now(), title: 'แชทใหม่', messages: [] };
+    yoloState.chats.unshift(c);
+    yoloState.activeId = c.id;
+    saveYolo();
+  }
+  return c;
+}
+function formatYoloText(text) {
+  const safe = (text || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  return safe
+    .replace(/```([\s\S]*?)```/g, '<pre><code>$1</code></pre>')
+    .replace(/\*\*(.*?)\*\*/g, '<b>$1</b>')
+    .replace(/`([^`]+)`/g, '<code style="background:rgba(255,46,151,0.14);padding:1px 5px;border-radius:5px;">$1</code>')
+    .replace(/\n/g, '<br/>');
+}
+function renderYoloMode() {
+  document.querySelectorAll('.mode-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === yoloState.mode));
+  const desc = document.getElementById('yoloModeDesc');
+  if (desc) desc.textContent = yoloState.mode === 'keyes'
+    ? 'โหมด Keyes · กวนๆ ฮาๆ สไตล์เพื่อนติว'
+    : 'โหมด Cute · น่ารัก ใจดี คอยให้กำลังใจ';
+}
+function renderYoloHistory() {
+  const list = document.getElementById('yoloHistoryList');
+  if (!list) return;
+  list.innerHTML = yoloState.chats.map(c => `
+    <div class="yolo-history-item ${c.id === yoloState.activeId ? 'active' : ''}" onclick="openYoloChat('${c.id}')">
+      <span style="overflow:hidden;text-overflow:ellipsis;">${c.title}</span>
+    </div>`).join('');
+}
+function openYoloChat(id) {
+  yoloState.activeId = id;
+  saveYolo();
+  renderYolo();
+}
+function renderYolo() {
+  renderYoloMode();
+  renderYoloHistory();
+  const feed = document.getElementById('yoloFeed');
+  if (!feed) return;
+  const chat = getActiveChat();
+  if (!chat.messages.length) {
+    const headline = yoloState.mode === 'keyes'
+      ? 'มีอะไรก็ว่ามา เดี๋ยว YOLO จัดให้'
+      : 'วันนี้มีเรื่องอะไรให้ YOLO ช่วยติวดีคะ?';
+    const chips = [
+      'สรุป TGAT แบบจำไว',
+      'อธิบาย Eigenvalue ให้เห็นภาพ',
+      'ชำแหละ https://github.com/panaddapumpikul-coder/airin-classroom',
+      'เช็กโค้ด Python ให้หน่อย'
+    ];
+    feed.innerHTML = `
+      <div class="yolo-empty">
+        <h2>${headline}</h2>
+        <div class="yolo-chips">
+          ${chips.map(t => `<button class="yolo-chip" type="button" onclick="quickYolo('${t}')">${t}</button>`).join('')}
+        </div>
+      </div>`;
+    return;
+  }
+  feed.innerHTML = chat.messages.map((m, idx) => `
+    <div class="yolo-msg-wrap ${m.role}">
+      <div class="yolo-bubble">${formatYoloText(m.text)}</div>
+      ${m.role === 'assistant' ? `
+      <div class="yolo-actions">
+        <button class="yolo-act-btn" type="button" onclick="copyYoloMsg(${idx})">
+          <iconify-icon icon="solar:copy-bold-duotone" width="13"></iconify-icon><span>คัดลอก</span>
+        </button>
+        ${idx === chat.messages.length - 1 ? `
+        <button class="yolo-act-btn" type="button" onclick="regenYoloMsg()">
+          <iconify-icon icon="solar:restart-bold-duotone" width="13"></iconify-icon><span>สร้างคำตอบใหม่</span>
+        </button>` : ''}
+      </div>` : ''}
+    </div>`).join('');
+  feed.scrollTop = feed.scrollHeight;
+}
+function copyYoloMsg(idx) {
+  const m = getActiveChat().messages[idx];
+  if (!m) return;
+  navigator.clipboard.writeText(m.text).then(() => toast('คัดลอกข้อความแล้ว', 'solar:copy-bold-duotone'));
+}
+function quickYolo(text) {
+  const inp = document.getElementById('yoloInput');
+  inp.value = text;
+  sendYoloMessage();
+}
+async function regenYoloMsg() {
+  const chat = getActiveChat();
+  if (chat.messages.length && chat.messages[chat.messages.length - 1].role === 'assistant') {
+    chat.messages.pop();
+    renderYolo();
+    await fetchYoloReply(chat);
+  }
+}
+async function sendYoloMessage() {
+  const inp = document.getElementById('yoloInput');
+  const text = inp.value.trim();
+  if (!text) return;
+  inp.value = '';
+  inp.style.height = '44px';
+  const chat = getActiveChat();
+  if (!chat.messages.length) chat.title = text.slice(0, 26);
+  chat.messages.push({ role: 'user', text });
+  saveYolo();
+  renderYolo();
+  await fetchYoloReply(chat);
+}
+async function fetchYoloReply(chat) {
+  chat.messages.push({ role: 'assistant', text: yoloState.mode === 'keyes' ? 'แป๊บนะ กำลังเค้นสมองให้...' : 'รอสักครู่นะ กำลังคิดคำตอบให้อยู่...' });
+  renderYolo();
+  const lastIdx = chat.messages.length - 1;
+  try {
+    const res = await fetch('/api/chat', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        mode: yoloState.mode,
+        messages: chat.messages.slice(0, -1)
+      })
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || 'Error');
+    chat.messages[lastIdx].text = data.reply;
+  } catch (err) {
+    chat.messages[lastIdx].text = `เชื่อมต่อหลังบ้านไม่ได้ครับ (${err.message}) — เช็กว่าสร้างไฟล์ \`api/chat.js\` และใส่ \`GEMINI_API_KEY\` บน Vercel แล้วนะครับ`;
+  }
+  saveYolo();
+  renderYolo();
+}
+
+document.querySelectorAll('.mode-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    yoloState.mode = btn.dataset.mode;
+    saveYolo();
+    renderYolo();
+    toast(`สลับเป็นโหมด ${yoloState.mode === 'keyes' ? 'Keyes' : 'Cute'} แล้ว`, 'solar:stars-line-bold-duotone');
+  });
+});
+document.getElementById('yoloNewChatBtn')?.addEventListener('click', () => {
+  const c = { id: 'c_' + Date.now(), title: 'แชทใหม่', messages: [] };
+  yoloState.chats.unshift(c);
+  yoloState.activeId = c.id;
+  saveYolo();
+  renderYolo();
+});
+document.getElementById('yoloSendBtn')?.addEventListener('click', sendYoloMessage);
+document.getElementById('yoloInput')?.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && !e.shiftKey) {
+    e.preventDefault();
+    sendYoloMessage();
+  }
+});
+document.getElementById('yoloInput')?.addEventListener('input', function () {
+  this.style.height = '44px';
+  this.style.height = Math.min(130, this.scrollHeight) + 'px';
+});
+
 // Init
 setPetPos();
 pet.style.display = state.petVisible ? 'grid' : 'none';
 applyTheme();
 applyLang();
+renderYolo();
 setTimeout(() => capySay('ยินดีต้อนรับกลับมานะไอริน ลากเค้าเล่นหรือกดทักทายได้เลย'), 900);
 </script>
 </body>
 </html>
-
