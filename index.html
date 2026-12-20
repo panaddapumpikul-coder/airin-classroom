@@ -350,7 +350,7 @@
   .yolo-sidebar {
     border-right: 1px solid var(--border); padding: 14px;
     display: flex; flex-direction: column; gap: 10px;
-    background: rgba(255, 255, 255, 0.03); overflow-y: auto;
+    background: rgba(255, 255, 255, 0.03); overflow-y: auto; min-height: 0;
   }
   .yolo-new-btn {
     width: 100%; padding: 10px 12px; border-radius: 13px; border: 1px solid rgba(255, 46, 151, 0.45);
@@ -369,7 +369,14 @@
   .yolo-history-item:hover, .yolo-history-item.active {
     background: rgba(255, 46, 151, 0.12); color: var(--text); font-weight: 600;
   }
-  .yolo-main { display: grid; grid-template-rows: auto 1fr auto; min-width: 0; height: 100%; }
+  .yolo-main {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    min-width: 0;
+    min-height: 0;
+    height: 100%;
+    overflow: hidden;
+  }
   .yolo-topbar {
     padding: 14px 18px; border-bottom: 1px solid var(--border);
     display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
@@ -392,7 +399,14 @@
     background: linear-gradient(135deg, #ff99c8, #e56b9c); color: #fff;
     box-shadow: 0 0 14px rgba(255, 153, 200, 0.5);
   }
-  .yolo-feed { padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; }
+  .yolo-feed {
+    padding: 20px;
+    overflow-y: auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
   .yolo-empty {
     margin: auto; text-align: center; max-width: 480px; padding: 20px;
     display: flex; flex-direction: column; align-items: center; gap: 14px;
@@ -736,7 +750,7 @@
             <div style="width:32px; height:32px; border-radius:10px; background:linear-gradient(135deg,#ff2e97,#c968d8); display:grid; place-items:center; color:#fff; font-weight:800; font-size:13px;">Y</div>
             <div>
               <div style="font-weight:800; font-size:15px;">YOLO AI</div>
-              <div id="yoloModeDesc" style="font-size:11px; color:var(--text-muted);">โหมด Keyes · กวนๆ ฮาๆ สไตล์เพื่อนติว</div>
+              <div id="yoloModeDesc" style="font-size:11px; color:var(--text-muted);">โหมด Keyes · ขี้เกียจ กวน ปากจัด แต่โคตรแม่น</div>
             </div>
           </div>
           <div class="mode-switch">
@@ -1667,7 +1681,7 @@ function renderYoloMode() {
   document.querySelectorAll('.mode-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === yoloState.mode));
   const desc = document.getElementById('yoloModeDesc');
   if (desc) desc.textContent = yoloState.mode === 'keyes'
-    ? 'โหมด Keyes · กวนๆ ฮาๆ สไตล์เพื่อนติว'
+    ? 'โหมด Keyes · ขี้เกียจ กวน ปากจัด แต่โคตรแม่น'
     : 'โหมด Cute · น่ารัก ใจดี คอยให้กำลังใจ';
 }
 function renderYoloHistory() {
