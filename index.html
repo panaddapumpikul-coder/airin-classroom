@@ -11,7 +11,127 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+Thai:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
-<style>
+/* YOLO AI — Gemini Layout + Neon Pink */
+.yolo-shell {
+  display: grid; grid-template-columns: 260px 1fr; height: 680px; max-height: 78vh;
+  border-radius: 26px; overflow: hidden;
+  border: 1px solid rgba(255, 46, 151, 0.3);
+  background: var(--bg-elevated);
+  box-shadow: 0 20px 60px -20px rgba(255, 46, 151, 0.25);
+}
+[data-theme="dark"] .yolo-shell {
+  background: radial-gradient(circle at 70% 10%, rgba(255, 46, 151, 0.14), transparent 45%), #0c0714;
+  border-color: rgba(255, 46, 151, 0.42);
+}
+.yolo-sidebar {
+  border-right: 1px solid var(--border); padding: 14px;
+  display: flex; flex-direction: column; gap: 10px;
+  background: rgba(255, 255, 255, 0.03); overflow-y: auto;
+}
+.yolo-new-btn {
+  width: 100%; padding: 10px 12px; border-radius: 13px; border: 1px solid rgba(255, 46, 151, 0.45);
+  background: linear-gradient(135deg, rgba(255, 46, 151, 0.16), rgba(201, 104, 216, 0.16));
+  color: var(--text); font-family: inherit; font-weight: 700; font-size: 13px;
+  cursor: pointer; display: flex; align-items: center; gap: 7px; justify-content: center;
+  transition: all 0.25s ease;
+}
+.yolo-new-btn:hover { background: linear-gradient(135deg, #ff2e97, #c968d8); color: #fff; }
+.yolo-history-item {
+  padding: 9px 11px; border-radius: 11px; font-size: 12.5px; color: var(--text-muted);
+  cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  display: flex; align-items: center; justify-content: space-between; gap: 6px;
+  transition: all 0.2s ease;
+}
+.yolo-history-item:hover, .yolo-history-item.active {
+  background: rgba(255, 46, 151, 0.12); color: var(--text); font-weight: 600;
+}
+.yolo-main { display: grid; grid-template-rows: auto 1fr auto; min-width: 0; height: 100%; }
+.yolo-topbar {
+  padding: 14px 18px; border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+}
+.mode-switch {
+  display: inline-flex; padding: 4px; border-radius: 999px;
+  background: var(--bg-subtle); border: 1px solid var(--border); gap: 3px;
+}
+.mode-btn {
+  border: none; background: transparent; color: var(--text-muted);
+  font-family: inherit; font-size: 12px; font-weight: 700;
+  padding: 6px 14px; border-radius: 999px; cursor: pointer;
+  transition: all 0.25s ease;
+}
+.mode-btn.active[data-mode="keyes"] {
+  background: linear-gradient(135deg, #ff2e97, #b5179e); color: #fff;
+  box-shadow: 0 0 16px rgba(255, 46, 151, 0.55);
+}
+.mode-btn.active[data-mode="cute"] {
+  background: linear-gradient(135deg, #ff99c8, #e56b9c); color: #fff;
+  box-shadow: 0 0 14px rgba(255, 153, 200, 0.5);
+}
+.yolo-feed { padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; }
+.yolo-empty {
+  margin: auto; text-align: center; max-width: 480px; padding: 20px;
+  display: flex; flex-direction: column; align-items: center; gap: 14px;
+}
+.yolo-empty h2 {
+  font-size: 26px; font-weight: 800; letter-spacing: -0.02em;
+  background: linear-gradient(135deg, #ff2e97, #ff8ac6); -webkit-background-clip: text; color: transparent;
+}
+.yolo-chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.yolo-chip {
+  padding: 8px 13px; border-radius: 999px; border: 1px solid var(--border);
+  background: var(--bg-elevated-strong); color: var(--text); font-size: 12px; font-weight: 600;
+  cursor: pointer; transition: all 0.2s ease;
+}
+.yolo-chip:hover { border-color: #ff2e97; color: #ff2e97; transform: translateY(-1px); }
+.yolo-msg-wrap { display: flex; flex-direction: column; gap: 5px; max-width: 84%; }
+.yolo-msg-wrap.user { align-self: flex-end; align-items: flex-end; }
+.yolo-msg-wrap.assistant { align-self: flex-start; align-items: flex-start; }
+.yolo-bubble {
+  padding: 13px 17px; border-radius: 18px; font-size: 14px; line-height: 1.65;
+  word-break: break-word;
+}
+.yolo-msg-wrap.user .yolo-bubble {
+  background: linear-gradient(135deg, #ff2e97, #c968d8); color: #fff;
+  border-bottom-right-radius: 5px; box-shadow: 0 8px 22px -8px rgba(255, 46, 151, 0.5);
+}
+.yolo-msg-wrap.assistant .yolo-bubble {
+  background: var(--bg-elevated-strong); border: 1px solid var(--border);
+  border-bottom-left-radius: 5px;
+}
+.yolo-bubble pre {
+  margin: 10px 0 4px; padding: 12px; border-radius: 12px;
+  background: #141022; color: #f6e7f2; overflow-x: auto; font-size: 12.5px;
+}
+.yolo-actions { display: flex; gap: 8px; padding: 0 4px; }
+.yolo-act-btn {
+  border: none; background: transparent; color: var(--text-soft); font-size: 11.5px;
+  font-family: inherit; cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
+}
+.yolo-act-btn:hover { color: #ff2e97; }
+.yolo-composer {
+  padding: 14px 18px; border-top: 1px solid var(--border);
+  display: flex; align-items: flex-end; gap: 10px;
+}
+.yolo-textarea {
+  flex: 1; resize: none; max-height: 130px; min-height: 44px;
+  border: 1px solid var(--border); background: var(--bg-elevated-strong); color: var(--text);
+  border-radius: 16px; padding: 11px 15px; font-family: inherit; font-size: 14px; outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.yolo-textarea:focus { border-color: #ff2e97; box-shadow: 0 0 0 3px rgba(255, 46, 151, 0.2); }
+.yolo-send-btn {
+  width: 44px; height: 44px; border-radius: 14px; border: none;
+  background: linear-gradient(135deg, #ff2e97, #c968d8); color: #fff;
+  cursor: pointer; display: grid; place-items: center; flex-shrink: 0;
+  box-shadow: 0 8px 18px -6px rgba(255, 46, 151, 0.55);
+}
+.yolo-hint { font-size: 10.5px; color: var(--text-soft); text-align: center; padding-bottom: 8px; }
+@media (max-width: 780px) {
+  .yolo-shell { grid-template-columns: 1fr; height: 74vh; }
+  .yolo-sidebar { display: none; }
+}
+  <style>
   :root {
     --font-sans: 'Plus Jakarta Sans', 'Noto Sans Thai', -apple-system, BlinkMacSystemFont, sans-serif;
     --font-mono: 'JetBrains Mono', monospace;
