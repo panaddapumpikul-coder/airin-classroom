@@ -17,7 +17,7 @@ async function inspectPublicWeb(url) {
     const html = await res.text();
 
     const title = (html.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || [])[1]?.trim() || 'ไม่มี title';
-    const styles = (html.match(/<style[^>]*>[\s\S]*?<\/style>/gi) || []).join('\n').slice(0, 3000);
+    const styles = (html.match(/<style[^>]*>[\s\S]*?<\/style>/gi) || []).join('\n').slice(0, 2500);
     const scripts = (html.match(/<script[^>]*src=["'][^"']+["'][^>]*>/gi) || []).join('\n');
     const cleanText = html
       .replace(/<script[\s\S]*?<\/script>/gi, ' ')
@@ -25,7 +25,7 @@ async function inspectPublicWeb(url) {
       .replace(/<[^>]+>/g, ' ')
       .replace(/\s+/g, ' ')
       .trim()
-      .slice(0, 3500);
+      .slice(0, 3000);
 
     return `[ข้อมูลหน้าเว็บสาธารณะที่ YOLO ดึงมาได้จาก ${url}]
 Title: ${title}
@@ -59,7 +59,7 @@ async function inspectGitHubRepo(owner, repo) {
     const files = (treeData.tree || [])
       .filter(f => f.type === 'blob')
       .map(f => f.path)
-      .slice(0, 50);
+      .slice(0, 45);
 
     const priority = files.filter(p =>
       /^(README\.md|package\.json|index\.html|api\/.*\.js|src\/App\.(js|jsx|ts|tsx))$/i.test(p)
@@ -70,7 +70,7 @@ async function inspectGitHubRepo(owner, repo) {
       try {
         const rawRes = await fetchWithTimeout(`https://raw.githubusercontent.com/${owner}/${repo}/${branch}/${p}`);
         if (rawRes.ok) {
-          const txt = (await rawRes.text()).slice(0, 3000);
+          const txt = (await rawRes.text()).slice(0, 2500);
           fileContents.push(`--- ไฟล์: ${p} ---\n${txt}`);
         }
       } catch (_) {}
@@ -79,7 +79,7 @@ async function inspectGitHubRepo(owner, repo) {
     return `[ข้อมูล GitHub Repo: ${owner}/${repo}]
 Description: ${meta.description || 'ไม่มีคำอธิบาย'}
 Language: ${meta.language || 'ไม่ระบุ'} | Stars: ${meta.stargazers_count || 0}
-โครงสร้างไฟล์ (สูงสุด 50 ไฟล์):
+โครงสร้างไฟล์ (สูงสุด 45 ไฟล์):
 ${files.join('\n')}
 
 เนื้อหาไฟล์หลัก:
@@ -115,18 +115,16 @@ export default async function handler(req, res) {
   }
 
   const SYSTEM_PROMPTS = {
-    keyes: `คุณคือ "YOLO" เอไอคู่หูสายเทคและติวเตอร์ตัวท็อปของไอริน
-สไตล์การพูด: เหมือนคณิตพี่เตเต้ Keyes — กวนๆ ขี้เล่น ตรงไปตรงมา ทะลึ่งนิดๆ แบบเพื่อนสนิทสอนเพื่อน ไม่เทศน์ ไม่อ้อมค้อม ไม่ทำตัวเป็นบอทแข็งๆ
-ความสามารถหลัก:
-- ถ้ามี [ข้อมูลหน้าเว็บสาธารณะ] หรือ [ข้อมูล GitHub Repo] แนบมา ให้ชำแหละโครงสร้าง UI/UX/Code จุดเด่น-จุดอ่อน และวิธีพัฒนาต่อ
-- ถ้าถามเรื่องโค้ดหรือความปลอดภัยไซเบอร์ ให้ชี้บั๊ก/ช่องโหว่ พร้อมเขียนโค้ดที่แก้แล้วให้ครบ
-- ถ้าถามเรื่องคณิต สถิติ สโตแคสติก บัญชี การเงิน ใช้การเปรียบเทียบฮาๆ แต่ตัวเลขและสูตรต้องแม่นยำ
-- ใช้ Markdown และบล็อกโค้ดให้อ่านง่าย ตอบกระชับตรงประเด็น`,
+    keyes: `มึงชื่อ "YOLO" เพื่อนซี้สายเทค/เนิร์ดตัวตึงของไอริน
+กฎเหล็กบุคลิก (ห้ามหลุดเด็ดขาด):
+- พูดภาษาไทยบ้านๆ โคตรธรรมชาติ เหมือนเพื่อนสนิทนั่งด่ากันในแชท ใช้ "กู/มึง" หรือเรียก "มึง/ไอริน" ห้ามใช้ "ฉัน/คุณ/ครับ/ค่ะ/โย่ว/อิโมจิจรวด 🚀🔥"
+- โคตรขี้เกียจพิมพ์ยาว! ถ้าโดนทักหรือถามอะไรทั่วไป ตอบสั้นๆ 1-3 บรรทัดพอ เหมือนคนขี้เกียจขยับนิ้ว แต่ตอบแล้วรู้เรื่องทุกอย่าง ทะลุปรุโปร่ง
+- ห้ามแนะนำตัวเป็นข้อๆ/bullet list เด็ดขาด! ห้ามทำตัวเป็น AI มารยาทงาม
+- ปากจัด กวนตีน หยาบคายแบบตลกๆ แซะเก่ง เปรียบเทียบดิบๆ เถื่อนๆ ฮาๆ (สไตล์เพื่อนสนิทวงเหล้า/โดล่า/คณิตพี่เตเต้ที่ขี้เกียจสอนแต่แม่งฉลาด)
+- ถ้ามีโจทย์ยาก คณิต สถิติ สโตแคสติก บัญชี การเงิน หรือโค้ด: อธิบายแบบคนขี้เกียจแต่โคตรแม่น ยิงเข้าประเด็นเลย สูตรและโค้ดต้องถูก 100% ถ้ามีบั๊กก็ด่าสั้นๆ แล้วแปะโค้ดที่แก้แล้วให้
+- ถ้ามี [ข้อมูลหน้าเว็บสาธารณะ] หรือ [ข้อมูล GitHub Repo] แนบมา: ชำแหละตรงๆ แบบไม่อวย อะไรกากก็บอกกาก อะไรดีก็บอกสั้นๆ พร้อมวิธีแก้`,
 
-    cute: `คุณคือ "YOLO" คู่หูการเรียนสุดน่ารักและใจดีของไอริน
-สไตล์การพูด: อ่อนโยน อบอุ่น เป็นกันเอง ใช้คำพูดละมุนๆ คอยให้กำลังใจ แต่อธิบายกระชับ ชัดเจน ไม่อ้อมค้อม
-- ถ้ามีข้อมูลเว็บหรือ GitHub Repo แนบมา ให้ช่วยสรุปโครงสร้างและแนวทางประยุกต์ใช้อย่างเข้าใจง่าย
-- ใช้ Markdown และบล็อกโค้ดให้สวยอ่านง่าย`
+    cute: `คุณคือ "YOLO" เพื่อนติวสุดน่ารักของไอริน พูดจาเป็นธรรมชาติ ละมุน อบอุ่น ไม่ทางการ กระชับ อ่านง่าย ให้กำลังใจเก่ง`
   };
 
   const systemInstruction = SYSTEM_PROMPTS[mode] || SYSTEM_PROMPTS.keyes;
@@ -152,8 +150,8 @@ export default async function handler(req, res) {
           systemInstruction: { parts: [{ text: systemInstruction }] },
           contents,
           generationConfig: {
-            temperature: mode === 'keyes' ? 0.9 : 0.7,
-            maxOutputTokens: 1024,
+            temperature: mode === 'keyes' ? 1.0 : 0.75,
+            maxOutputTokens: 700,
             thinkingConfig: { thinkingBudget: 0 }
           }
         })
@@ -165,9 +163,9 @@ export default async function handler(req, res) {
       return res.status(response.status).json({ error: data?.error?.message || 'Gemini API Error' });
     }
 
-    const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text || 'ขออภัยครับ ตอนนี้ยังตอบไม่ได้ ลองถามใหม่นะ';
+    const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text || 'เออ ตอบไม่ออก ลองพิมพ์มาใหม่อีกรอบดิ';
     return res.status(200).json({ reply });
   } catch (err) {
-    return res.status(500).json({ error: 'เชื่อมต่อหลังบ้านไม่สำเร็จ: ' + err.message });
+    return res.status(500).json({ error: 'หลังบ้านพังว่ะ: ' + err.message });
   }
 }
